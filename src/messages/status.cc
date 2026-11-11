@@ -113,8 +113,10 @@ const Translation &GetTranslation()
         {Status_Code_eprototype, std::errc::wrong_protocol_type},
         {Status_Code_edquot, static_cast<std::errc>(EDQUOT)},
         {Status_Code_emultihop, static_cast<std::errc>(EMULTIHOP)},
-        {Status_Code_estale, static_cast<std::errc>(ESTALE)},
+        {Status_Code_estale, static_cast<std::errc>(ESTALE)}};
+
 #if !defined(__APPLE__)
+    const std::vector<Translation::value_type> nonMacOSPairs{
         {Status_Code_eadv, static_cast<std::errc>(EADV)},
         {Status_Code_ebade, static_cast<std::errc>(EBADE)},
         {Status_Code_ebadfd, static_cast<std::errc>(EBADFD)},
@@ -166,9 +168,10 @@ const Translation &GetTranslation()
         {Status_Code_euclean, static_cast<std::errc>(EUCLEAN)},
         {Status_Code_eunatch, static_cast<std::errc>(EUNATCH)},
         {Status_Code_eusers, static_cast<std::errc>(EUSERS)},
-        {Status_Code_exfull, static_cast<std::errc>(EXFULL)},
+        {Status_Code_exfull, static_cast<std::errc>(EXFULL)}};
+    for (const auto &pair : nonMacOSPairs)
+        pairs.push_back(pair);
 #endif
-    };
 
     static const Translation translation{pairs.begin(), pairs.end()};
 
