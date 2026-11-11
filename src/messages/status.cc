@@ -1,7 +1,7 @@
 /**
  * @file status.cc
  * @author Krzysztof Trzepla
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -17,6 +17,7 @@
 #include <folly/json.h>
 
 #include <cassert>
+#include <cerrno>
 #include <sstream>
 #include <system_error>
 #include <vector>
@@ -109,7 +110,65 @@ const Translation &GetTranslation()
         {Status_Code_emlink, std::errc::too_many_links},
         {Status_Code_eloop, std::errc::too_many_symbolic_link_levels},
         {Status_Code_eoverflow, std::errc::value_too_large},
-        {Status_Code_eprototype, std::errc::wrong_protocol_type}};
+        {Status_Code_eprototype, std::errc::wrong_protocol_type},
+        {Status_Code_edquot, static_cast<std::errc>(EDQUOT)},
+        {Status_Code_emultihop, static_cast<std::errc>(EMULTIHOP)},
+        {Status_Code_estale, static_cast<std::errc>(ESTALE)},
+#if !defined(__APPLE__)
+        {Status_Code_eadv, static_cast<std::errc>(EADV)},
+        {Status_Code_ebade, static_cast<std::errc>(EBADE)},
+        {Status_Code_ebadfd, static_cast<std::errc>(EBADFD)},
+        {Status_Code_ebadr, static_cast<std::errc>(EBADR)},
+        {Status_Code_ebadrqc, static_cast<std::errc>(EBADRQC)},
+        {Status_Code_ebadslt, static_cast<std::errc>(EBADSLT)},
+        {Status_Code_ebfont, static_cast<std::errc>(EBFONT)},
+        {Status_Code_echrng, static_cast<std::errc>(ECHRNG)},
+        {Status_Code_ecomm, static_cast<std::errc>(ECOMM)},
+        {Status_Code_edotdot, static_cast<std::errc>(EDOTDOT)},
+        {Status_Code_ehostdown, static_cast<std::errc>(EHOSTDOWN)},
+        {Status_Code_ehwpoison, static_cast<std::errc>(EHWPOISON)},
+        {Status_Code_eisnam, static_cast<std::errc>(EISNAM)},
+        {Status_Code_ekeyexpired, static_cast<std::errc>(EKEYEXPIRED)},
+        {Status_Code_ekeyrejected, static_cast<std::errc>(EKEYREJECTED)},
+        {Status_Code_ekeyrevoked, static_cast<std::errc>(EKEYREVOKED)},
+        {Status_Code_el2hlt, static_cast<std::errc>(EL2HLT)},
+        {Status_Code_el2nsync, static_cast<std::errc>(EL2NSYNC)},
+        {Status_Code_el3hlt, static_cast<std::errc>(EL3HLT)},
+        {Status_Code_el3rst, static_cast<std::errc>(EL3RST)},
+        {Status_Code_elibacc, static_cast<std::errc>(ELIBACC)},
+        {Status_Code_elibbad, static_cast<std::errc>(ELIBBAD)},
+        {Status_Code_elibexec, static_cast<std::errc>(ELIBEXEC)},
+        {Status_Code_elibmax, static_cast<std::errc>(ELIBMAX)},
+        {Status_Code_elibscn, static_cast<std::errc>(ELIBSCN)},
+        {Status_Code_elnrng, static_cast<std::errc>(ELNRNG)},
+        {Status_Code_emediumtype, static_cast<std::errc>(EMEDIUMTYPE)},
+        {Status_Code_enavail, static_cast<std::errc>(ENAVAIL)},
+        {Status_Code_enoano, static_cast<std::errc>(ENOANO)},
+        {Status_Code_enocsi, static_cast<std::errc>(ENOCSI)},
+        {Status_Code_enokey, static_cast<std::errc>(ENOKEY)},
+        {Status_Code_enomedium, static_cast<std::errc>(ENOMEDIUM)},
+        {Status_Code_enonet, static_cast<std::errc>(ENONET)},
+        {Status_Code_enopkg, static_cast<std::errc>(ENOPKG)},
+        {Status_Code_enotblk, static_cast<std::errc>(ENOTBLK)},
+        {Status_Code_enotnam, static_cast<std::errc>(ENOTNAM)},
+        {Status_Code_enotuniq, static_cast<std::errc>(ENOTUNIQ)},
+        {Status_Code_epfnosupport, static_cast<std::errc>(EPFNOSUPPORT)},
+        {Status_Code_eremchg, static_cast<std::errc>(EREMCHG)},
+        {Status_Code_eremote, static_cast<std::errc>(EREMOTE)},
+        {Status_Code_eremoteio, static_cast<std::errc>(EREMOTEIO)},
+        {Status_Code_erestart, static_cast<std::errc>(ERESTART)},
+        {Status_Code_erfkill, static_cast<std::errc>(ERFKILL)},
+        {Status_Code_eshutdown, static_cast<std::errc>(ESHUTDOWN)},
+        {Status_Code_esocktnosupport, static_cast<std::errc>(ESOCKTNOSUPPORT)},
+        {Status_Code_esrmnt, static_cast<std::errc>(ESRMNT)},
+        {Status_Code_estrpipe, static_cast<std::errc>(ESTRPIPE)},
+        {Status_Code_etoomanyrefs, static_cast<std::errc>(ETOOMANYREFS)},
+        {Status_Code_euclean, static_cast<std::errc>(EUCLEAN)},
+        {Status_Code_eunatch, static_cast<std::errc>(EUNATCH)},
+        {Status_Code_eusers, static_cast<std::errc>(EUSERS)},
+        {Status_Code_exfull, static_cast<std::errc>(EXFULL)},
+#endif
+    };
 
     static const Translation translation{pairs.begin(), pairs.end()};
 
