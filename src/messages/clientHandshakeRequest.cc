@@ -62,7 +62,7 @@ std::string ClientHandshakeRequest::toString() const
     if (m_sessionMode == handshake::SessionMode::normal)
         stream << "'NORMAL'";
     else
-        stream << "'OPEN_HANDLE'";
+        stream << "'PUBLIC_DATA'";
 
     stream << ", client_type: ";
     if (m_clientType == handshake::ClientType::onedatafs)
@@ -94,7 +94,7 @@ ClientHandshakeRequest::serializeAndDestroy()
             ::one::clproto::SessionMode::NORMAL);
     else
         handshakeRequestMsg->set_session_mode(
-            ::one::clproto::SessionMode::OPEN_HANDLE);
+            ::one::clproto::SessionMode::PUBLIC_DATA);
 
     if (m_clientType == handshake::ClientType::oneclient)
         handshakeRequestMsg->set_client_type(
