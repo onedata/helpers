@@ -1,7 +1,7 @@
 /**
  * @file clientHandshakeRequest.cc
  * @author Krzysztof Trzepla
- * @copyright (C) 2015 ACK CYFRONET AGH
+ * @copyright (C) 2015 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -34,14 +34,12 @@ ClientHandshakeRequest::ClientHandshakeRequest(
 
 ClientHandshakeRequest::ClientHandshakeRequest(std::string sessionId,
     std::string macaroon, std::string version,
-    std::vector<std::string> compatibleOneproviderVersions,
     handshake::SessionMode sessionMode, handshake::ClientType clientType,
     std::vector<std::pair<std::string, std::string>> clientOptions,
     std::vector<std::pair<std::string, std::string>> systemInfo)
     : m_sessionId{std::move(sessionId)}
     , m_macaroon{std::move(macaroon)}
     , m_version{std::move(version)}
-    , m_compatibleOneproviderVersions{std::move(compatibleOneproviderVersions)}
     , m_sessionMode{sessionMode}
     , m_clientType{clientType}
     , m_clientOptions{std::move(clientOptions)}
@@ -60,12 +58,7 @@ std::string ClientHandshakeRequest::toString() const
     else
         stream << "'undefined'";
 
-    stream << ", version: '" << m_version
-           << "', compatible oneprovider versions:";
-    for (const auto &compatibleVersion : m_compatibleOneproviderVersions)
-        stream << " " << compatibleVersion;
-
-    stream << ", session_mode: ";
+    stream << ", version: '" << m_version << "', session_mode: ";
     if (m_sessionMode == handshake::SessionMode::normal)
         stream << "'NORMAL'";
     else
@@ -95,9 +88,6 @@ ClientHandshakeRequest::serializeAndDestroy()
     }
 
     handshakeRequestMsg->set_version(m_version);
-    for (const auto &compatibleVersion : m_compatibleOneproviderVersions)
-        handshakeRequestMsg->add_compatible_oneprovider_versions(
-            compatibleVersion);
 
     if (m_sessionMode == handshake::SessionMode::normal)
         handshakeRequestMsg->set_session_mode(
