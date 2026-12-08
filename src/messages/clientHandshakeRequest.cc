@@ -83,8 +83,8 @@ ClientHandshakeRequest::serializeAndDestroy()
     handshakeRequestMsg->set_session_id(m_sessionId);
 
     if (m_macaroon) {
-        auto *macaroonMsg = handshakeRequestMsg->mutable_macaroon();
-        macaroonMsg->set_macaroon(m_macaroon.get());
+        auto *macaroonMsg = handshakeRequestMsg->mutable_access_token();
+        macaroonMsg->set_access_token(m_macaroon.get());
     }
 
     handshakeRequestMsg->set_version(m_version);
