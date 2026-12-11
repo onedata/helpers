@@ -31,7 +31,7 @@ const Translation &GetTranslation()
 {
     using namespace one::clproto; // NOLINT(google-build-using-namespace)
 
-    std::vector<Translation::value_type> pairs{
+    const std::vector<Translation::value_type> pairs{
         {Status_Code_ok, static_cast<std::errc>(0)},
         {Status_Code_eafnosupport, std::errc::address_family_not_supported},
         {Status_Code_eaddrinuse, std::errc::address_in_use},
@@ -111,12 +111,6 @@ const Translation &GetTranslation()
         {Status_Code_eloop, std::errc::too_many_symbolic_link_levels},
         {Status_Code_eoverflow, std::errc::value_too_large},
         {Status_Code_eprototype, std::errc::wrong_protocol_type},
-        {Status_Code_edquot, static_cast<std::errc>(EDQUOT)},
-        {Status_Code_emultihop, static_cast<std::errc>(EMULTIHOP)},
-        {Status_Code_estale, static_cast<std::errc>(ESTALE)}};
-
-#if !defined(__APPLE__)
-    const std::vector<Translation::value_type> nonMacOSPairs{
         {Status_Code_eadv, static_cast<std::errc>(EADV)},
         {Status_Code_ebade, static_cast<std::errc>(EBADE)},
         {Status_Code_ebadfd, static_cast<std::errc>(EBADFD)},
@@ -127,6 +121,7 @@ const Translation &GetTranslation()
         {Status_Code_echrng, static_cast<std::errc>(ECHRNG)},
         {Status_Code_ecomm, static_cast<std::errc>(ECOMM)},
         {Status_Code_edotdot, static_cast<std::errc>(EDOTDOT)},
+        {Status_Code_edquot, static_cast<std::errc>(EDQUOT)},
         {Status_Code_ehostdown, static_cast<std::errc>(EHOSTDOWN)},
         {Status_Code_ehwpoison, static_cast<std::errc>(EHWPOISON)},
         {Status_Code_eisnam, static_cast<std::errc>(EISNAM)},
@@ -144,6 +139,7 @@ const Translation &GetTranslation()
         {Status_Code_elibscn, static_cast<std::errc>(ELIBSCN)},
         {Status_Code_elnrng, static_cast<std::errc>(ELNRNG)},
         {Status_Code_emediumtype, static_cast<std::errc>(EMEDIUMTYPE)},
+        {Status_Code_emultihop, static_cast<std::errc>(EMULTIHOP)},
         {Status_Code_enavail, static_cast<std::errc>(ENAVAIL)},
         {Status_Code_enoano, static_cast<std::errc>(ENOANO)},
         {Status_Code_enocsi, static_cast<std::errc>(ENOCSI)},
@@ -163,15 +159,13 @@ const Translation &GetTranslation()
         {Status_Code_eshutdown, static_cast<std::errc>(ESHUTDOWN)},
         {Status_Code_esocktnosupport, static_cast<std::errc>(ESOCKTNOSUPPORT)},
         {Status_Code_esrmnt, static_cast<std::errc>(ESRMNT)},
+        {Status_Code_estale, static_cast<std::errc>(ESTALE)},
         {Status_Code_estrpipe, static_cast<std::errc>(ESTRPIPE)},
         {Status_Code_etoomanyrefs, static_cast<std::errc>(ETOOMANYREFS)},
         {Status_Code_euclean, static_cast<std::errc>(EUCLEAN)},
         {Status_Code_eunatch, static_cast<std::errc>(EUNATCH)},
         {Status_Code_eusers, static_cast<std::errc>(EUSERS)},
         {Status_Code_exfull, static_cast<std::errc>(EXFULL)}};
-    for (const auto &pair : nonMacOSPairs)
-        pairs.push_back(pair);
-#endif
 
     static const Translation translation{pairs.begin(), pairs.end()};
 
