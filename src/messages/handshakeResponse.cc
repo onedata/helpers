@@ -1,7 +1,7 @@
 /**
  * @file handshakeResponse.cc
  * @author Krzysztof Trzepla
- * @copyright (C) 2016 ACK CYFRONET AGH
+ * @copyright (C) 2016 Onedata (onedata.org)
  * @copyright This software is released under the MIT license cited in
  * 'LICENSE.txt'
  */
@@ -51,11 +51,11 @@ errors::handshake::ErrorCode HandshakeResponse::translateStatus(
     switch (msg.status()) {
         case HandshakeStatus::OK:
             return ErrorCode::ok;
-        case HandshakeStatus::MACAROON_NOT_FOUND:
+        case HandshakeStatus::TOKEN_NOT_FOUND:
             return ErrorCode::macaroon_not_found;
-        case HandshakeStatus::MACAROON_EXPIRED:
+        case HandshakeStatus::TOKEN_EXPIRED:
             return ErrorCode::macaroon_expired;
-        case HandshakeStatus::INVALID_MACAROON:
+        case HandshakeStatus::INVALID_TOKEN:
             return ErrorCode::invalid_macaroon;
         case HandshakeStatus::INVALID_METHOD:
             return ErrorCode::invalid_method;
